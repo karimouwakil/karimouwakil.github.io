@@ -460,18 +460,9 @@ html,body{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.stage-bg .blob{animation:none}}
 
-/* ===== Fond coloré animé ===== */
 :root{--mesh-o:.5;--c-lang:#2c5bff;--c-fw:#8b5cf6;--c-tool:#0fb5a3;--c-ia:#ff3d7f;--c-meth:#ff8a1f;--c-soft:#e0a800}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mesh-o:.38;--c-lang:#6f93ff;--c-fw:#a78bfa;--c-tool:#2dd4bf;--c-ia:#ff6b9d;--c-meth:#ffa24d;--c-soft:#facc15}}
 :root[data-theme="dark"]{--mesh-o:.38;--c-lang:#6f93ff;--c-fw:#a78bfa;--c-tool:#2dd4bf;--c-ia:#ff6b9d;--c-meth:#ffa24d;--c-soft:#facc15}
-.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.mesh i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:var(--mesh-o);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
-.mesh i:nth-child(1){background:#2c5bff;left:-12vmax;top:-14vmax}
-.mesh i:nth-child(2){background:#8b5cf6;right:-14vmax;top:8vh;animation-duration:32s;animation-delay:-6s}
-.mesh i:nth-child(3){background:#ff3d7f;left:22vw;top:38vh;animation-duration:29s;animation-delay:-12s}
-.mesh i:nth-child(4){background:#ff8a1f;right:-8vmax;bottom:-18vmax;animation-duration:35s;animation-delay:-3s}
-.mesh i:nth-child(5){background:#0fb5a3;left:-16vmax;bottom:-12vmax;animation-duration:30s;animation-delay:-18s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.92)}}
 body{background-image:none!important}
 section{border-top-color:transparent!important}
 
@@ -505,13 +496,26 @@ section{border-top-color:transparent!important}
   .gx-info{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.mesh i{animation:none}}
+
+/* Bouton flottant « disponible pour un stage » */
+.hire-float{position:fixed;z-index:26;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;background:linear-gradient(180deg,#1f2740,#121829);color:#fff;font:600 15px var(--f-body);text-decoration:none;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 34px -10px rgba(10,14,30,.55),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .25s,opacity .25s,box-shadow .2s}
+.hire-float:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(44,91,255,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.hire-float i{width:10px;height:10px;border-radius:50%;background:#2fe39a;flex-shrink:0;animation:ping 1.8s infinite}
+.hire-float .arrow{color:#86a3ff;transition:transform .2s}
+.hire-float:hover .arrow{transform:translateX(3px)}
+.hire-float.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hire-float{background:linear-gradient(180deg,#2c5bff,#1f45d6);border-color:rgba(255,255,255,.18)}}
+:root[data-theme="dark"] .hire-float{background:linear-gradient(180deg,#2c5bff,#1f45d6);border-color:rgba(255,255,255,.18)}
+.hire-float .short{display:none}
+@media (max-width:560px){.hire-float{font-size:14px;padding:12px 16px 12px 14px}.hire-float .long{display:none}.hire-float .short{display:inline}}
 </style>
 
 
 </head>
 <body>
-<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<a class="hire-float" id="hire-float" href="#contact"><i></i><span class="long">Disponible pour un stage · Me contacter</span><span class="short">Dispo pour un stage</span><span class="arrow" aria-hidden="true">→</span></a>
+
 <div class="wrap">
   <nav class="topnav" id="topnav" aria-label="Navigation principale">
     <a class="logo" href="#accueil">wakil<b>.</b>karimou<b>()</b></a>
@@ -958,10 +962,6 @@ const go=id=>document.getElementById(id).scrollIntoView({behavior:REDUCE?'auto':
   }else stats.forEach(count);
 
   // Projecteur qui suit la souris (ordinateur)
-  if(!REDUCE&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const spot=document.createElement('div');spot.className='spot';document.body.prepend(spot);
-    addEventListener('pointermove',e=>{spot.style.setProperty('--sx',e.clientX+'px');spot.style.setProperty('--sy',e.clientY+'px')},{passive:true});
-  }
 
   // Réseau de neurones animé derrière l'en-tête
   const cv=document.getElementById('neural');if(!cv)return;
@@ -1087,6 +1087,15 @@ const go=id=>document.getElementById(id).scrollIntoView({behavior:REDUCE?'auto':
   new ResizeObserver(size).observe(box);
   if(document.fonts)document.fonts.ready.then(size);
   size();render();loop();
+})();
+
+// Bouton flottant : masqué en haut de page (le badge est déjà visible) et quand le contact est à l'écran
+(function(){
+  const f=document.getElementById('hire-float'),c=document.getElementById('contact');if(!f)return;
+  let contactVisible=false;
+  const upd=()=>f.classList.toggle('hide',contactVisible||scrollY<innerHeight*.5);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{contactVisible=es[0].isIntersecting;upd()},{threshold:.2}).observe(c);
+  addEventListener('scroll',upd,{passive:true});upd();
 })();
 </script>
 
