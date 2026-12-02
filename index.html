@@ -459,11 +459,58 @@ html,body{overflow-x:clip}
   .proj-cover.area::after{font-size:11px;right:14px;top:16px}
 }
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.stage-bg .blob{animation:none}}
+
+/* ===== Fond coloré animé ===== */
+:root{--mesh-o:.5;--c-lang:#2c5bff;--c-fw:#8b5cf6;--c-tool:#0fb5a3;--c-ia:#ff3d7f;--c-meth:#ff8a1f;--c-soft:#e0a800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mesh-o:.38;--c-lang:#6f93ff;--c-fw:#a78bfa;--c-tool:#2dd4bf;--c-ia:#ff6b9d;--c-meth:#ffa24d;--c-soft:#facc15}}
+:root[data-theme="dark"]{--mesh-o:.38;--c-lang:#6f93ff;--c-fw:#a78bfa;--c-tool:#2dd4bf;--c-ia:#ff6b9d;--c-meth:#ffa24d;--c-soft:#facc15}
+.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mesh i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:var(--mesh-o);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+.mesh i:nth-child(1){background:#2c5bff;left:-12vmax;top:-14vmax}
+.mesh i:nth-child(2){background:#8b5cf6;right:-14vmax;top:8vh;animation-duration:32s;animation-delay:-6s}
+.mesh i:nth-child(3){background:#ff3d7f;left:22vw;top:38vh;animation-duration:29s;animation-delay:-12s}
+.mesh i:nth-child(4){background:#ff8a1f;right:-8vmax;bottom:-18vmax;animation-duration:35s;animation-delay:-3s}
+.mesh i:nth-child(5){background:#0fb5a3;left:-16vmax;bottom:-12vmax;animation-duration:30s;animation-delay:-18s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.92)}}
+body{background-image:none!important}
+section{border-top-color:transparent!important}
+
+/* ===== Galaxie de compétences en 3D ===== */
+.galaxy{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center;padding:28px;border-radius:32px;color:var(--stage-fg);background:radial-gradient(80% 100% at 30% 50%,var(--stage-2),var(--stage) 70%);box-shadow:var(--elev-3)}
+.galaxy::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),radial-gradient(1px 1px at 10% 75%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent),radial-gradient(1px 1px at 30% 10%,#fff,transparent),radial-gradient(1px 1px at 92% 90%,#fff,transparent);opacity:.5}
+.galaxy::after{content:"";position:absolute;left:30%;top:50%;width:420px;height:420px;translate:-50% -50%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(111,147,255,.35),rgba(255,61,127,.12) 45%,transparent 70%);filter:blur(10px)}
+.sphere{position:relative;height:460px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sphere.dragging{cursor:grabbing}
+.sphere button{position:absolute;left:50%;top:50%;margin:0;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:600 14px var(--f-body);white-space:nowrap;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);will-change:transform,opacity;transition:background .2s,border-color .2s,box-shadow .2s}
+.sphere button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 10px var(--c);vertical-align:1px}
+.sphere button:hover,.sphere button:focus-visible{background:rgba(255,255,255,.2);border-color:var(--c);box-shadow:0 0 24px var(--c)}
+.sphere button[aria-pressed="true"]{background:var(--c);border-color:#fff;box-shadow:0 0 30px var(--c);color:#fff}
+.gx-info{position:relative;padding:24px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:250px;display:flex;flex-direction:column;gap:10px}
+.gx-cat{align-self:flex-start;font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--c,rgba(255,255,255,.15));color:#fff}
+.gx-info h3{font-size:26px;margin:4px 0 0;color:#fff}
+.gx-info p{margin:0;color:var(--stage-muted);font-size:15px}
+.gx-where{display:grid;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.gx-where li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);font-size:14px;color:#fff}
+.gx-where button{flex-shrink:0;font:600 12px var(--f-mono);padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
+.gx-where button:hover{background:rgba(255,255,255,.15)}
+.gx-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:10px;font:12px var(--f-mono);color:var(--stage-muted)}
+.gx-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.gx-pop{animation:gxpop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes gxpop{from{opacity:.3;transform:translateY(8px)}}
+@media (max-width:820px){
+  .galaxy{grid-template-columns:1fr;padding:16px;border-radius:24px}
+  .galaxy::after{left:50%;top:180px;width:300px;height:300px}
+  .sphere{height:360px}
+  .sphere button{font-size:12px;padding:5px 10px}
+  .gx-info{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.mesh i{animation:none}}
 </style>
 
 
 </head>
 <body>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="wrap">
   <nav class="topnav" id="topnav" aria-label="Navigation principale">
@@ -471,6 +518,7 @@ html,body{overflow-x:clip}
     <a class="status" href="#contact"><i></i>En recherche de stage</a>
     <div class="nav-links" id="nav-links">
       <span class="nav-ind" aria-hidden="true"></span>
+      <a href="#univers">Univers</a>
       <a href="#terminal">Terminal</a>
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
@@ -503,6 +551,19 @@ html,body{overflow-x:clip}
   </header>
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Python</span><span>C++</span><span>Intelligence artificielle</span><span>Django</span><span>React Native</span><span>Node.js</span><span>Docker</span><span>SQL</span><span>Data</span><span>Git</span><span>Algorithmique</span><span>Google Colab</span><span>Python</span><span>C++</span><span>Intelligence artificielle</span><span>Django</span><span>React Native</span><span>Node.js</span><span>Docker</span><span>SQL</span><span>Data</span><span>Git</span><span>Algorithmique</span><span>Google Colab</span></div></div>
+
+  <section id="univers">
+    <div class="head"><h2>Mon univers tech</h2><span class="label">fais tourner la sphère · clique sur une compétence</span></div>
+    <div class="galaxy">
+      <div class="sphere" id="sphere" aria-label="Sphère 3D de mes compétences. Glisse pour la faire tourner, clique sur une compétence pour voir où je l'ai utilisée."></div>
+      <aside class="gx-info" id="gx-info" aria-live="polite">
+        <span class="gx-cat">Mode d'emploi</span>
+        <h3>27 compétences en orbite</h3>
+        <p>Glisse la sphère pour la faire tourner, puis clique sur une compétence pour découvrir dans quel projet ou quelle expérience je l'ai mise en pratique.</p>
+        <div class="gx-legend"><span style="--c:var(--c-lang)">Langages</span><span style="--c:var(--c-fw)">Frameworks</span><span style="--c:var(--c-tool)">Outils</span><span style="--c:var(--c-ia)">IA &amp; Data</span><span style="--c:var(--c-meth)">Méthodes</span><span style="--c:var(--c-soft)">Savoir-être</span></div>
+      </aside>
+    </div>
+  </section>
 
   <section id="terminal">
     <div class="head"><h2>Interroge mon terminal</h2><span class="label">tape une commande ou clique</span></div>
@@ -811,7 +872,7 @@ const go=id=>document.getElementById(id).scrollIntoView({behavior:REDUCE?'auto':
 (function(){
   const nav=document.getElementById('topnav'),links=document.getElementById('nav-links'),ind=links.querySelector('.nav-ind'),burger=document.getElementById('burger');
   const anchors=[...links.querySelectorAll('a')];
-  const NAMES={accueil:'Accueil',terminal:'Terminal',projets:'Projets',competences:'Comp\u00e9tences',parcours:'Parcours',cv:'CV',contact:'Contact'};
+  const NAMES={accueil:'Accueil',univers:'Univers',terminal:'Terminal',projets:'Projets',competences:'Comp\u00e9tences',parcours:'Parcours',cv:'CV',contact:'Contact'};
   const ids=Object.keys(NAMES),secs=ids.map(id=>document.getElementById(id));
   const dots=document.createElement('nav');dots.className='dots';dots.setAttribute('aria-label','Sections de la page');
   ids.forEach(id=>{const a=document.createElement('a');a.href='#'+id;a.dataset.id=id;a.setAttribute('aria-label',NAMES[id]);const sp=document.createElement('span');sp.textContent=NAMES[id];a.append(sp);dots.append(a)});
@@ -933,6 +994,99 @@ const go=id=>document.getElementById(id).scrollIntoView({behavior:REDUCE?'auto':
   new ResizeObserver(()=>{size();if(REDUCE)frame()}).observe(hero);
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}run=v}).observe(hero);
   size();frame();
+})();
+
+// ===== Galaxie de compétences en 3D =====
+(function(){
+  const box=document.getElementById('sphere'),info=document.getElementById('gx-info');if(!box)return;
+  const CAT={lang:['Langage','--c-lang'],fw:['Framework','--c-fw'],tool:['Outil','--c-tool'],ia:['IA & Data','--c-ia'],meth:['Méthode','--c-meth'],soft:['Savoir-être','--c-soft']};
+  const P={g:['p-gomoku','Gomoku AI'],a:['p-area','AREA'],s:['t-stage','Stage QUALITY CORPORATE'],f:['parcours','Formation (Epitech, ECE)']};
+  const SK=[
+    ['Python','lang','Langage travaillé pendant ma formation, notamment dans des notebooks Google Colab.',[[P.f,'formation']]],
+    ['C','lang','Langage bas niveau appris pendant ma licence à Epitech.',[[P.f,'formation Epitech']]],
+    ['C++','lang','Mon langage pour l’algorithmique et la performance.',[[P.g,'IA en C++, gestion mémoire bas niveau']]],
+    ['JavaScript','lang','Pour le mobile et le backend.',[[P.a,'app React Native et backend Node.js']]],
+    ['SQL','lang','Interroger et structurer des données.',[[P.f,'formation'],[P.s,'bases de données de l’ERP']]],
+    ['Django','fw','Framework web Python.',[[P.f,'formation']]],
+    ['React Native','fw','Développement d’applications mobiles.',[[P.a,'conception de l’interface mobile']]],
+    ['Node.js','fw','Backend JavaScript.',[[P.a,'liaison du frontend mobile avec le backend']]],
+    ['Docker','tool','Conteneurisation des services.',[[P.a,'conteneurisation des services']]],
+    ['Git','tool','Versionnage et travail en équipe.',[[P.s,'versionnage Git en équipe de 4'],[P.a,'équipe de 5']]],
+    ['GitHub Desktop','tool','Gestion des dépôts au quotidien.',[[P.f,'formation et projets']]],
+    ['Google Colab','tool','Notebooks Python pour expérimenter en Data et IA.',[[P.f,'formation']]],
+    ['Intelligence artificielle','ia','Ma spécialité : je prépare un Bachelor Développeur IA.',[[P.g,'agent décisionnel autonome'],[P.f,'Bachelor 3 Développeur IA, ECE']]],
+    ['Recherche heuristique','ia','Faire choisir à une IA le meilleur coup sans tout calculer.',[[P.g,'agent décisionnel du Gomoku']]],
+    ['Algorithmique','ia','Concevoir des solutions efficaces.',[[P.g,'réduction de la complexité de calcul']]],
+    ['Data','ia','Modéliser et exploiter les données.',[[P.s,'stage Développeur Full Stack & Data']]],
+    ['Optimisation','ia','Rendre un programme plus rapide et plus léger.',[[P.g,'mémoire et complexité']]],
+    ['Bases de données','meth','Modélisation de données pour une vraie application.',[[P.s,'modélisation de l’ERP']]],
+    ['Full Stack','meth','Du frontend au backend.',[[P.s,'modules stocks et identité de l’ERP']]],
+    ['Mobile','meth','Applications pour smartphone.',[[P.a,'application d’automatisation type IFTTT']]],
+    ['Tests','meth','Standards d’ingénierie.',[[P.s,'tests pendant le stage']]],
+    ['Revues de code','meth','Relire et faire relire son code.',[[P.s,'revues de code en équipe']]],
+    ['Agile','meth','Avancer par itérations courtes.',[[P.s,'pratiques Agiles sur 4 mois']]],
+    ['Esprit d’équipe','soft','J’ai travaillé en équipes de 3, 4 et 5 personnes.',[[P.g,'équipe de 3'],[P.s,'équipe de 4'],[P.a,'équipe de 5']]],
+    ['Autonomie','soft','Prendre des initiatives et avancer seul quand il le faut.',[]],
+    ['Adaptabilité','soft','Du C++ au mobile, de Cotonou à Bordeaux.',[]],
+    ['Gestion du temps','soft','Mener plusieurs projets en parallèle.',[[P.g,'projets menés en même temps (11/2025 – 01/2026)']]]
+  ];
+  const css=getComputedStyle(document.documentElement);
+  const N=SK.length,items=[];
+  SK.forEach((s,i)=>{
+    const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=Math.PI*(3-Math.sqrt(5))*i;
+    const b=document.createElement('button');b.type='button';b.textContent=s[0];b.setAttribute('aria-pressed','false');
+    b.style.setProperty('--c','var('+CAT[s[1]][1]+')');
+    b.addEventListener('click',e=>{if(moved){e.preventDefault();return}pick(i)});
+    box.append(b);items.push({b,x:Math.cos(t)*r,y,z:Math.sin(t)*r,w:0,h:0});
+  });
+  function measure(){items.forEach(it=>{it.w=it.b.offsetWidth;it.h=it.b.offsetHeight})}
+  let ax=-.25,ay=0,vx=0,vy=REDUCE?0:.0035,R=180,drag=null,moved=false,hover=false;
+  function size(){const w=box.clientWidth;R=Math.min(w,box.clientHeight)*(w<500?.3:.4);measure()}
+  function render(){
+    const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);
+    for(const it of items){
+      const x1=it.x*cy+it.z*sy,z1=-it.x*sy+it.z*cy,y2=it.y*cx-z1*sx,z2=it.y*sx+z1*cx;
+      const d=(z2+1)/2,sc=.55+.6*d;
+      it.b.style.transform='translate('+(x1*R-it.w/2)+'px,'+(y2*R-it.h/2)+'px) scale('+sc.toFixed(3)+')';
+      it.b.style.opacity=(.25+.75*d).toFixed(2);it.b.style.zIndex=Math.round(d*100);
+    }
+  }
+  function loop(){
+    if(!drag){ay+=vy;ax+=vx;vx*=.95;if(!REDUCE&&!hover)vy+= (.0035-vy)*.02;else vy*=.95}
+    render();requestAnimationFrame(loop);
+  }
+  box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:performance.now()};moved=false;box.classList.add('dragging')});
+  addEventListener('pointermove',e=>{
+    if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+    vy=dx*.0025;vx=-dy*.0025;ay+=vy;ax+=vx;drag.x=e.clientX;drag.y=e.clientY;
+  });
+  addEventListener('pointerup',()=>{if(drag){drag=null;box.classList.remove('dragging');setTimeout(()=>moved=false,0)}});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+  box.addEventListener('pointerleave',()=>{hover=false});
+  function pick(i){
+    const [name,cat,desc,where]=SK[i];
+    items.forEach((it,k)=>it.b.setAttribute('aria-pressed',k===i));
+    info.style.setProperty('--c','var('+CAT[cat][1]+')');
+    info.innerHTML='';
+    const c=document.createElement('span');c.className='gx-cat';c.textContent=CAT[cat][0];
+    const h=document.createElement('h3');h.textContent=name;
+    const p=document.createElement('p');p.textContent=desc;
+    info.append(c,h,p);
+    if(where.length){
+      const ul=document.createElement('ul');ul.className='gx-where';
+      where.forEach(([[id,label],what])=>{
+        const li=document.createElement('li');const s=document.createElement('span');s.innerHTML='<b></b> · ';s.querySelector('b').textContent=label;s.append(what);
+        const v=document.createElement('button');v.type='button';v.textContent='Voir →';v.addEventListener('click',()=>go(id));
+        li.append(s,v);ul.append(li);
+      });
+      info.append(ul);
+    }
+    info.classList.remove('gx-pop');void info.offsetWidth;info.classList.add('gx-pop');
+  }
+  new ResizeObserver(size).observe(box);
+  if(document.fonts)document.fonts.ready.then(size);
+  size();render();loop();
 })();
 </script>
 
